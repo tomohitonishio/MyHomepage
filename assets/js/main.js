@@ -50,120 +50,165 @@
       const t = (now - t0) / 1000;
       const heading = 90 + Math.sin(t * 0.25) * 25;          // gently oscillating heading
       tape.style.transform = `translateX(${-(heading + 360) * 4 + tape.parentElement.clientWidth / 2 - 20}px)`;
-      if (mach) mach.textContent = (3 + Math.sin(t * 0.7) * 0.04).toFixed(2);
+      if (mach) mach.textContent = Math.round(250 + Math.sin(t * 0.7) * 3).toString();
       if (alt) alt.textContent = Math.round(35000 + Math.sin(t * 0.3) * 120).toString();
       if (!reduced) requestAnimationFrame(hud);
     };
     requestAnimationFrame(hud);
   }
 
-  /* ---------- supersonic flow past a blunt body (bow shock) ---------- */
+  /* ---------- Kármán vortex street behind a circular cylinder ----------
+     Kinematic model (not a CFD solve):
+       uniform flow + doublet (cylinder) + wake velocity deficit
+       + alternately shed Lamb–Oseen vortices advected downstream.
+     Dye is released at the two separation points, so its streaklines roll up
+     into the vortex street; dim tracers fill the rest of the field. */
   document.querySelectorAll("[data-flow]").forEach(canvas => flow(canvas, canvas.hasAttribute("data-flow-lite")));
 
   function flow(canvas, lite) {
     const ctx = canvas.getContext("2d");
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    let W, H, body, shock, parts = [], running = true, visible = true;
+    const ST = 0.2;                       // Strouhal number
+    let W, H, cyl, R, U, T, frame, tracers, dye, vortices, sign, visible = true, mobile;
 
     function layout() {
       const r = canvas.getBoundingClientRect();
       W = r.width; H = r.height;
       canvas.width = W * dpr; canvas.height = H * dpr;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      const mobile = W < 860;
-      const R = lite ? Math.min(H * 0.18, 70) : Math.min(W, H) * (mobile ? 0.11 : 0.085);
-      body = { x: W * (lite ? 0.84 : mobile ? 0.8 : 0.8), y: H * (lite ? 0.55 : mobile ? 0.84 : 0.52), R };
-      // bow-shock: hyperbola  x_s(y) = x0 + (sqrt(a^2 + dy^2) - a) * cot(beta)
-      shock = { x0: body.x - R * 1.38, a: R * 1.25, cot: 0.62 };
-      const N = lite ? 260 : mobile ? 380 : 720;
-      parts = Array.from({ length: N }, () => spawn(true));
+      mobile = W < 860;
+      if (lite) { R = Math.max(12, Math.min(H * 0.075, 26)); cyl = { x: W * (mobile ? 0.3 : 0.52), y: H * 0.55 }; }
+      else if (mobile) { R = Math.max(14, Math.min(W, H) * 0.055); cyl = { x: W * 0.14, y: H * 0.2 }; }
+      else { R = Math.max(18, Math.min(Math.min(W, H) * 0.045, 46)); cyl = { x: W * 0.12, y: H * 0.26 }; }
+      U = lite ? 1.9 : 2.2;                // free-stream speed [px/frame]
+      T = (2 * R) / (ST * U);              // shedding period [frames]
+      frame = 0; sign = 1; vortices = []; dye = [];
+      const N = lite ? 220 : mobile ? 320 : 620;
+      tracers = Array.from({ length: N }, () => spawnTracer(true));
       ctx.fillStyle = "#060a12"; ctx.fillRect(0, 0, W, H);
     }
 
-    const shockX = y => { const dy = y - body.y; return shock.x0 + (Math.sqrt(shock.a * shock.a + dy * dy) - shock.a) * shock.cot; };
-
-    function spawn(anywhere) {
-      return { x: anywhere ? Math.random() * W : -10 - Math.random() * 60, y: Math.random() * H, post: false, life: 0 };
+    function spawnTracer(anywhere) {
+      return { x: anywhere ? Math.random() * W : -5 - Math.random() * 40, y: Math.random() * H };
     }
 
-    // velocity field: uniform upstream, slowed potential flow around a cylinder downstream of the shock
-    function vel(p) {
-      const U = lite ? 2.2 : 2.8;
-      if (p.x < shockX(p.y)) return [U, 0, 0];
-      const dx = p.x - body.x, dy = p.y - body.y;
-      const r2 = dx * dx + dy * dy, R2 = body.R * body.R * 1.08;
-      const r4 = r2 * r2;
-      const U2 = U * 0.42;
-      let u = U2 * (1 - R2 * (dx * dx - dy * dy) / r4);
-      let v = U2 * (-2 * R2 * dx * dy / r4);
-      // pressure-like intensity: high near stagnation
-      const q = Math.max(0, 1 - Math.hypot(u, v) / (U2 * 1.6));
-      // make the wake expand/accelerate behind the body
-      if (dx > 0) { u = u * (1 + dx / (body.R * 6)); }
-      return [u, v, q];
+    function shed() {
+      // top vortex turns clockwise on screen (sign +1), bottom counter-clockwise (−1)
+      vortices.push({ x: cyl.x + 1.1 * R, y: cyl.y - sign * 0.55 * R, s: sign, age: 0 });
+      sign = -sign;
     }
 
-    function step() {
-      ctx.globalCompositeOperation = "source-over";
-      ctx.fillStyle = "rgba(6,10,18,0.10)";
-      ctx.fillRect(0, 0, W, H);
-      ctx.globalCompositeOperation = "lighter";
-      ctx.lineWidth = 1.1;
-      for (const p of parts) {
-        const [u, v, q] = vel(p);
-        const nx = p.x + u, ny = p.y + v;
-        const post = nx >= shockX(ny);
-        ctx.beginPath();
-        ctx.moveTo(p.x, p.y); ctx.lineTo(nx, ny);
-        if (!post) ctx.strokeStyle = "rgba(116,182,255,0.35)";
-        else {
-          // blend teal -> amber with intensity
-          const r = Math.round(95 + (255 - 95) * q), g = Math.round(242 - (242 - 179) * q), b = Math.round(198 - (198 - 71) * q);
-          ctx.strokeStyle = `rgba(${r},${g},${b},${0.5 + q * 0.5})`;
-        }
-        ctx.stroke();
-        p.x = nx; p.y = ny; p.life++;
-        const dx = p.x - body.x, dy = p.y - body.y;
-        if (p.x > W + 10 || p.y < -10 || p.y > H + 10 || dx * dx + dy * dy < body.R * body.R * 0.9 || p.life > 1400) Object.assign(p, spawn(false));
+    function stepVortices() {
+      for (const v of vortices) {
+        v.age++;
+        const ramp = 1 - Math.exp(-v.age / (0.5 * T));
+        v.x += U * (0.25 + 0.6 * ramp);                         // accelerate to ~0.85 U
+        const yTarget = cyl.y - v.s * 1.15 * R;                   // street half-width ≈ 0.6 D
+        v.y += (yTarget - v.y) * 0.012;
+        v.G = v.s * 3.2 * U * R * (1 - Math.exp(-v.age / (0.3 * T)));
+        v.rc = R * (0.45 + 0.35 * Math.min(1, v.age / (3 * T))); // core grows by diffusion
       }
-      drawGeometry();
+      vortices = vortices.filter(v => v.x < W + 6 * R);
     }
 
-    function drawGeometry() {
-      ctx.globalCompositeOperation = "source-over";
-      // shock
+    function vel(x, y) {
+      const dx = x - cyl.x, dy = y - cyl.y;
+      const r2 = dx * dx + dy * dy, R2 = R * R, r4 = r2 * r2;
+      // uniform flow + doublet
+      let u = U * (1 - R2 * (dx * dx - dy * dy) / r4);
+      let v = -U * 2 * R2 * dx * dy / r4;
+      // wake deficit behind the cylinder
+      if (dx > 0) {
+        const w = 1.1 * R + 0.04 * dx;
+        const wall = Math.min(1, Math.max(0, (Math.sqrt(r2) - R) / R));   // no deficit at the surface
+        u -= wall * U * 0.55 * Math.exp(-(dy * dy) / (w * w)) * Math.exp(-dx / (14 * R));
+      }
+      // shed vortices (Lamb–Oseen)
+      for (const vt of vortices) {
+        const ex = x - vt.x, ey = y - vt.y, q2 = ex * ex + ey * ey + 1e-6;
+        const k = vt.G / (2 * Math.PI * q2) * (1 - Math.exp(-q2 / (vt.rc * vt.rc)));
+        u += -k * ey; v += k * ex;
+      }
+      return [u, v];
+    }
+
+    const inside = (x, y, f) => { const dx = x - cyl.x, dy = y - cyl.y; return dx * dx + dy * dy < R * R * f; };
+
+    function emitDye() {
+      const n = lite ? 1 : mobile ? 1 : 2;
+      const th = (100 * Math.PI) / 180;    // separation ≈ 80° from the front stagnation point
+      for (const s of [1, -1]) for (let i = 0; i < n; i++) {
+        const a = th + (Math.random() - 0.5) * 0.08;
+        dye.push({ x: cyl.x + 1.06 * R * Math.cos(a), y: cyl.y - s * 1.06 * R * Math.sin(a), s, life: 0 });
+      }
+    }
+
+    function step(draw = true) {
+      frame++;
+      if (frame % Math.round(T / 2) === 1) shed();
+      stepVortices();
+      emitDye();
+
+      if (draw) {
+        ctx.globalCompositeOperation = "source-over";
+        ctx.fillStyle = "rgba(6,10,18,0.09)";
+        ctx.fillRect(0, 0, W, H);
+        ctx.globalCompositeOperation = "lighter";
+      }
+
+      // tracers
+      ctx.lineWidth = 1;
+      ctx.strokeStyle = "rgba(116,182,255,0.26)";
       ctx.beginPath();
-      for (let y = -20; y <= H + 20; y += 6) { const x = shockX(y); y === -20 ? ctx.moveTo(x, y) : ctx.lineTo(x, y); }
-      ctx.strokeStyle = "rgba(255,179,71,0.55)"; ctx.lineWidth = 1.6;
-      ctx.shadowColor = "rgba(255,179,71,0.8)"; ctx.shadowBlur = 12;
-      ctx.stroke(); ctx.shadowBlur = 0;
-      // body
-      ctx.beginPath(); ctx.arc(body.x, body.y, body.R, 0, Math.PI * 2);
-      ctx.fillStyle = "#0b1322"; ctx.fill();
-      ctx.strokeStyle = "rgba(95,242,198,0.7)"; ctx.lineWidth = 1.2; ctx.stroke();
-      // stagnation marker + label
-      ctx.fillStyle = "rgba(95,242,198,0.9)";
-      ctx.font = "500 10px 'JetBrains Mono', monospace";
-      if (!lite && W >= 860) {
-        ctx.fillText("BOW SHOCK", shockX(body.y - body.R * 2.6) + 14, body.y - body.R * 2.6);
-        ctx.fillText(`M∞ = 3.0`, body.x - body.R * 0.55, body.y + 4);
+      for (const p of tracers) {
+        const [u, v] = vel(p.x, p.y);
+        if (draw) { ctx.moveTo(p.x, p.y); ctx.lineTo(p.x + u, p.y + v); }
+        p.x += u; p.y += v;
+        if (p.x > W + 10 || p.y < -10 || p.y > H + 10 || inside(p.x, p.y, 0.95)) Object.assign(p, spawnTracer(false));
       }
+      if (draw) ctx.stroke();
+
+      // dye (two colours, one per shear layer)
+      ctx.lineWidth = 1.3;
+      for (const s of [1, -1]) {
+        ctx.strokeStyle = s > 0 ? "rgba(95,242,198,0.5)" : "rgba(255,179,71,0.5)";
+        ctx.beginPath();
+        for (const p of dye) {
+          if (p.s !== s) continue;
+          const [u, v] = vel(p.x, p.y);
+          if (draw) { ctx.moveTo(p.x, p.y); ctx.lineTo(p.x + u, p.y + v); }
+          p.x += u; p.y += v; p.life++;
+          if (inside(p.x, p.y, 1.02)) {      // keep dye on the surface instead of losing it
+            const ax = p.x - cyl.x, ay = p.y - cyl.y, m = Math.hypot(ax, ay) || 1;
+            p.x = cyl.x + ax / m * 1.02 * R; p.y = cyl.y + ay / m * 1.02 * R;
+          }
+        }
+        if (draw) ctx.stroke();
+      }
+      dye = dye.filter(p => p.x < W + 10 && p.y > -10 && p.y < H + 10 && p.life < 2400);
+
+      // cylinder
+      if (!draw) return;
+      ctx.globalCompositeOperation = "source-over";
+      ctx.beginPath(); ctx.arc(cyl.x, cyl.y, R, 0, Math.PI * 2);
+      ctx.fillStyle = "#0b1322"; ctx.fill();
+      ctx.strokeStyle = "rgba(95,242,198,0.75)"; ctx.lineWidth = 1.2; ctx.stroke();
     }
 
     function loop() {
-      if (!running) return;
       if (visible) step();
       requestAnimationFrame(loop);
     }
 
-    layout();
-    if (reduced) { for (let i = 0; i < 160; i++) step(); }
-    else {
+    // advance the field so the street is already developed on first paint
+    const warm = () => { const n = Math.ceil((W - cyl.x) / (0.8 * U)) + 60; for (let i = 0; i < n; i++) step(false); for (let i = 0; i < 40; i++) step(); };
+    layout(); warm();
+    if (!reduced) {
       if ("IntersectionObserver" in window) new IntersectionObserver(e => { visible = e[0].isIntersecting; }).observe(canvas);
       document.addEventListener("visibilitychange", () => { visible = !document.hidden; });
       loop();
     }
-    let rt; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(() => { layout(); if (reduced) for (let i = 0; i < 160; i++) step(); }, 150); });
+    let rt; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(() => { layout(); warm(); }, 150); });
   }
 
   /* ---------- blog filter + search ---------- */
