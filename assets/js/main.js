@@ -208,7 +208,21 @@
       document.addEventListener("visibilitychange", () => { visible = !document.hidden; });
       loop();
     }
-    let rt; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(() => { layout(); warm(); }, 150); });
+    // Re-layout whenever the canvas' CSS box changes size (not only on window resize):
+    // on first load the box can still be growing (fonts/CSS/viewport settling) after
+    // layout() measured it, which would leave a stretched, blurry bitmap.
+    let rt;
+    const relayout = () => {
+      clearTimeout(rt);
+      rt = setTimeout(() => {
+        const r = canvas.getBoundingClientRect();
+        if (Math.abs(r.width - W) < 1 && Math.abs(r.height - H) < 1) return;
+        layout(); warm();
+      }, 150);
+    };
+    if ("ResizeObserver" in window) new ResizeObserver(relayout).observe(canvas);
+    else addEventListener("resize", relayout);
+    addEventListener("load", relayout);
   }
 
   /* ---------- blog filter + search ---------- */
