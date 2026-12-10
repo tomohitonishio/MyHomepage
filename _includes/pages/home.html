@@ -101,7 +101,7 @@
         <span class="board__date">{{ post.date | date: '%m/%d' }}</span>
         <span class="board__flt">TN{{ post.date | date: '%y%m' }}</span>
         <span class="board__dest">{{ post.title }}</span>
-        <span class="board__cat">{{ post.category }}</span>
+        <span class="board__cat">{{ post.categories | join: '・' }}</span>
         <span class="board__status">{% if forloop.first %}NEW{% else %}ARRIVED{% endif %}</span>
       </a>
       {% endfor %}

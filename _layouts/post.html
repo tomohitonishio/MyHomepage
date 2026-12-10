@@ -7,7 +7,7 @@ layout: default
     <div class="wrap post__hero-inner">
       <a class="post__back" href="{{ '/blog/' | relative_url }}">← FLIGHT LOG</a>
       <div class="post__meta">
-        <a class="tag" href="{{ '/blog/' | relative_url }}?cat={{ page.category | url_encode }}">{{ page.category }}</a>
+        {% for c in page.categories %}<a class="tag" href="{{ '/blog/' | relative_url }}?cat={{ c | url_encode }}">{{ c }}</a>{% endfor %}
         <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: '%Y.%m.%d' }}</time>
         {% if page.read_time %}<span>読了 {{ page.read_time }} 分</span>{% endif %}
       </div>

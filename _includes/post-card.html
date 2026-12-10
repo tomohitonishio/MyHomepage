@@ -1,10 +1,10 @@
-<a class="card" href="{{ include.post.url | relative_url }}" data-category="{{ include.post.category }}" data-search="{{ include.post.title | escape }} {{ include.post.category }} {{ include.post.content | strip_html | truncate: 400 | escape }}">
+<a class="card" href="{{ include.post.url | relative_url }}" data-categories="{{ include.post.categories | join: '|' }}" data-search="{{ include.post.title | escape }} {{ include.post.categories | join: ' ' }} {{ include.post.content | strip_html | truncate: 400 | escape }}">
   <div class="card__img">
     {% if include.post.cover %}<img src="{{ include.post.cover | relative_url }}" alt="" loading="lazy">{% endif %}
     <span class="card__flt">FLT {{ include.post.date | date: '%y%m%d' }}</span>
   </div>
   <div class="card__body">
-    <div class="card__meta"><span class="tag">{{ include.post.category }}</span><time>{{ include.post.date | date: '%Y.%m.%d' }}</time><span>{{ include.post.read_time }} min</span></div>
+    <div class="card__meta">{% for c in include.post.categories %}<span class="tag">{{ c }}</span>{% endfor %}<time>{{ include.post.date | date: '%Y.%m.%d' }}</time><span>{{ include.post.read_time }} min</span></div>
     <h3>{{ include.post.title }}</h3>
     <p>{{ include.post.description | default: include.post.excerpt | strip_html | truncate: 72 }}</p>
   </div>

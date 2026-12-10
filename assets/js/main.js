@@ -236,7 +236,7 @@
       const q = input.value.trim().toLowerCase();
       let shown = 0;
       cards.forEach(c => {
-        const ok = (!cat || c.dataset.category === cat) && (!q || c.dataset.search.toLowerCase().includes(q));
+        const ok = (!cat || c.dataset.categories.split("|").includes(cat)) && (!q || c.dataset.search.toLowerCase().includes(q));
         c.hidden = !ok; if (ok) shown++;
       });
       empty.hidden = shown > 0;
