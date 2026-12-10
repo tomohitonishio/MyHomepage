@@ -95,7 +95,7 @@
       <a class="link-more" href="{{ '/blog/' | relative_url }}">ALL POSTS →</a>
     </div>
     <div class="board" role="table" aria-label="{% if en %}Latest blog posts{% else %}最新のブログ記事{% endif %}">
-      <div class="board__head" role="row"><span>DATE</span><span>FLIGHT</span><span>DESTINATION</span><span>CAT</span><span>STATUS</span></div>
+      <div class="board__head" role="row"><span class="board__date">DATE</span><span class="board__flt">FLIGHT</span><span class="board__dest">DESTINATION</span><span class="board__cat">CAT</span><span class="board__status">STATUS</span></div>
       {% for post in site.posts limit: 3 %}
       <a class="board__row" role="row" href="{{ post.url | relative_url }}">
         <span class="board__date">{{ post.date | date: '%m/%d' }}</span>

@@ -245,6 +245,7 @@ a.tag:hover { background: rgba(255,179,71,.15); color: var(--amber); }
 .board__row { color: var(--amber); font-size: 14px; border-bottom: 1px solid var(--line); }
 .board__row:last-child { border-bottom: 0; }
 .board__row:hover { background: rgba(255,179,71,.06); color: var(--amber); }
+.board__head span { color: inherit; animation: none !important; }
 .board__dest { color: var(--text); font-family: var(--f-body); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .board__status { color: var(--hud); }
 .board__row:first-of-type .board__status { animation: blink 1.4s infinite; }
@@ -340,6 +341,7 @@ a.tag:hover { background: rgba(255,179,71,.15); color: var(--amber); }
 .pass__form { padding: 34px; border-left: 1px dashed var(--line-2); display: grid; gap: 12px; align-content: start; }
 .pass__form label { display: grid; gap: 4px; font: 500 11px var(--f-mono); letter-spacing: .12em; color: var(--muted); }
 .pass__form input, .pass__form textarea {
+  width: 100%; min-width: 0;
   background: var(--bg); border: 1px solid var(--line-2); border-radius: var(--radius); color: var(--text);
   font: 15px var(--f-body); padding: 10px 12px; outline: none; transition: border-color .2s; resize: vertical;
 }
@@ -405,9 +407,14 @@ a.tag:hover { background: rgba(255,179,71,.15); color: var(--amber); }
   .board__head, .board__row { grid-template-columns: 56px 1fr 90px; }
   .board__flt, .board__cat { display: none; }
   .gauges div { grid-template-columns: 1fr; gap: 8px; }
-  .pass { grid-template-columns: 1fr; }
+  .pass { grid-template-columns: minmax(0, 1fr); }
+  .pass__main, .pass__form { padding: 26px 20px; min-width: 0; }
+  .pass__row { grid-template-columns: auto auto 1fr; gap: 6px 14px; }
+  .pass__row > div:first-child { grid-column: 1 / -1; margin-bottom: 8px; }
+  .pass__row > div:last-child { justify-self: start; }
+  .field-row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .board__head, .board__row { gap: 10px; padding: 12px 14px; }
   .pass__form { border-left: 0; border-top: 1px dashed var(--line-2); }
-  .pass__row { grid-template-columns: 1fr auto auto auto; gap: 14px; }
   .pass strong { font-size: 20px; }
   .post__pager { grid-template-columns: 1fr; }
   .post__pager-next { grid-column: 1; }
