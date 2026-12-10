@@ -1,0 +1,39 @@
+# ===================================================================
+#  サイト全体の設定
+#  ここを書き換えたら、GitHub に push すると数分で反映されます
+# ===================================================================
+title: 研究者のたまご
+subtitle: 〜勉強関係と日常のつれづれ〜
+description: 東京大学 航空宇宙工学専攻 西尾朋人の個人サイト。研究業績とブログ。
+author: Tomohito Nishio
+lang: ja
+
+# GitHub Pages の URL。リポジトリ名が MyHomepage の場合はこのまま。
+# リポジトリ名を tomohitonishio.github.io に変えた場合は baseurl: "" にする。
+url: https://tomohitonishio.github.io
+baseurl: /MyHomepage
+
+timezone: Asia/Tokyo
+permalink: /blog/:year/:month/:day/:title/
+
+markdown: kramdown
+kramdown:
+  input: GFM
+  hard_wrap: false
+
+plugins:
+  - jekyll-feed
+  - jekyll-seo-tag
+  - jekyll-sitemap
+
+defaults:
+  - scope: { path: "", type: posts }
+    values: { layout: post }
+  - scope: { path: "" }
+    values: { layout: default }
+
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor

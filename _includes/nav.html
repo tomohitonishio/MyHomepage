@@ -1,0 +1,18 @@
+{% assign p = site.data.profile %}
+<header class="nav" id="top">
+  <a class="nav__brand" href="{{ '/' | relative_url }}">
+    <svg class="nav__mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3 L19 14 L29 18 L29 20 L19 18.5 L18 25 L21 27.5 L21 29 L16 27.8 L11 29 L11 27.5 L14 25 L13 18.5 L3 20 L3 18 L13 14 Z"/></svg>
+    <span class="nav__title">{{ site.title }}</span>
+    <span class="nav__callsign">{{ p.callsign }}</span>
+  </a>
+  <button class="nav__toggle" aria-label="メニュー" aria-expanded="false"><span></span><span></span></button>
+  <nav class="nav__links">
+    {% assign items = "home|/|HOME,author|/author/|AUTHOR,research|/research/|RESEARCH,blog|/blog/|BLOG" | split: "," %}
+    {% assign current = page.page_id | default: 'blog' %}
+    {% for it in items %}{% assign f = it | split: "|" %}
+    <a href="{{ f[1] | relative_url }}" class="{% if current == f[0] %}is-active{% endif %}"><span class="nav__num">0{{ forloop.index }}</span>{{ f[2] }}</a>
+    {% endfor %}
+    <a href="#contact" class="nav__cta">CONTACT</a>
+  </nav>
+  <div class="nav__clock" aria-hidden="true"><span>JST</span> <b data-clock>--:--:--</b></div>
+</header>

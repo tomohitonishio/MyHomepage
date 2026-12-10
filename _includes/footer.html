@@ -1,0 +1,50 @@
+{% assign p = site.data.profile %}
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="section-head__code">ATC</span>
+      <h2>Contact</h2>
+      <p>お気軽にご連絡ください</p>
+    </div>
+    <div class="pass">
+      <div class="pass__main">
+        <div class="pass__row">
+          <div><small>PASSENGER</small><strong>{{ p.name_en | upcase }}</strong></div>
+          <div><small>FROM</small><strong>HND</strong></div>
+          <div class="pass__plane" aria-hidden="true">✈</div>
+          <div><small>TO</small><strong>YOU</strong></div>
+        </div>
+        <p class="pass__aff">{{ p.affiliation_en }}</p>
+        <ul class="pass__links">
+          <li><small>EMAIL</small><a href="mailto:{{ p.email }}">{{ p.email }}</a></li>
+          {% if p.phone and p.phone != "" %}<li><small>TEL</small><a href="tel:{{ p.phone | remove: '-' }}">{{ p.phone }}</a></li>{% endif %}
+          {% if p.instagram %}<li><small>INSTAGRAM</small><a href="{{ p.instagram }}" target="_blank" rel="noopener">@{{ p.instagram | split: '/' | last }}</a></li>{% endif %}
+          {% if p.line %}<li><small>LINE</small><a href="{{ p.line }}" target="_blank" rel="noopener">友だち追加</a></li>{% endif %}
+        </ul>
+      </div>
+      <form class="pass__form" data-mailto="{{ p.email }}" {% if p.formspree %}action="https://formspree.io/f/{{ p.formspree }}" method="POST"{% endif %}>
+        <div class="field-row">
+          <label>First name *<input name="first_name" required></label>
+          <label>Last name *<input name="last_name" required></label>
+        </div>
+        <label>Email *<input type="email" name="email" required></label>
+        <label>Subject<input name="subject"></label>
+        <label>Message<textarea name="message" rows="4" placeholder="Type your message here..."></textarea></label>
+        <button type="submit" class="btn btn--hud">TRANSMIT <span aria-hidden="true">→</span></button>
+        {% unless p.formspree %}<p class="pass__note">送信するとメールソフトが開きます</p>{% endunless %}
+      </form>
+      <div class="pass__stub" aria-hidden="true">
+        <small>GATE</small><strong>A7</strong>
+        <small>SEAT</small><strong>22K</strong>
+        <div class="barcode"></div>
+      </div>
+    </div>
+  </div>
+</section>
+<footer class="footer">
+  <div class="wrap footer__inner">
+    <span>© {{ 'now' | date: '%Y' }} {{ p.name_en }}</span>
+    <span class="footer__mono">N35°42′ E139°45′ · HONGO CAMPUS</span>
+    <a href="#top" class="footer__mono">RETURN TO TOP ↑</a>
+  </div>
+</footer>

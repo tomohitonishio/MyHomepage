@@ -1,0 +1,13 @@
+{% assign pub = include.pub %}
+<li class="strip">
+  <div class="strip__date"><small>{{ pub.date | date: '%Y' }}</small><b>{{ pub.date | date: '%m.%d' }}</b></div>
+  <div class="strip__main">
+    <span class="strip__type">{{ pub.type | upcase }}</span>
+    <p class="strip__venue">{{ pub.venue }}</p>
+    <h3>{{ pub.title }}</h3>
+  </div>
+  {% if pub.url %}
+  {% assign first = pub.url | slice: 0 %}
+  <a class="strip__open" href="{% if first == '/' %}{{ pub.url | relative_url }}{% else %}{{ pub.url }}{% endif %}" target="_blank" rel="noopener">OPEN <span aria-hidden="true">↗</span></a>
+  {% endif %}
+</li>

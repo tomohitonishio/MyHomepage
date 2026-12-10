@@ -1,0 +1,24 @@
+---
+layout: default
+---
+<article class="post">
+  <header class="post__hero"{% if page.cover %} style="--cover:url('{{ page.cover | relative_url }}')"{% endif %}>
+    <div class="post__hero-shade"></div>
+    <div class="wrap post__hero-inner">
+      <a class="post__back" href="{{ '/blog/' | relative_url }}">← FLIGHT LOG</a>
+      <div class="post__meta">
+        <span class="tag">{{ page.category }}</span>
+        <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: '%Y.%m.%d' }}</time>
+        {% if page.read_time %}<span>読了 {{ page.read_time }} 分</span>{% endif %}
+      </div>
+      <h1>{{ page.title }}</h1>
+    </div>
+  </header>
+  <div class="wrap wrap--narrow post__body prose">
+    {{ content }}
+  </div>
+  <nav class="wrap wrap--narrow post__pager">
+    {% if page.previous %}<a class="post__pager-prev" href="{{ page.previous.url | relative_url }}"><small>← PREVIOUS</small>{{ page.previous.title }}</a>{% else %}<span></span>{% endif %}
+    {% if page.next %}<a class="post__pager-next" href="{{ page.next.url | relative_url }}"><small>NEXT →</small>{{ page.next.title }}</a>{% endif %}
+  </nav>
+</article>

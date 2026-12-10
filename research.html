@@ -1,0 +1,20 @@
+---
+page_id: research
+title: Research
+permalink: /research/
+---
+<section class="page-head">
+  <canvas class="page-head__flow" data-flow data-flow-lite aria-hidden="true"></canvas>
+  <div class="wrap">
+    <p class="page-head__code">02 / MISSION RECORD</p>
+    <h1>Research</h1>
+    <p>リンクで飛んで読めます！</p>
+  </div>
+</section>
+<section class="section">
+  <div class="wrap">
+    <ol class="strips strips--full">
+      {% for pub in site.data.publications %}{% include pub-strip.html pub=pub %}{% endfor %}
+    </ol>
+  </div>
+</section>

@@ -1,0 +1,30 @@
+# ===================================================================
+#  研究業績（Research ページと Home の Latest Publication に表示）
+#  新しいものを一番上に追加してください。
+#  url: Google Drive のリンク、または files/papers/ に置いた PDF のパス
+#       （例: /files/papers/2026-ryutai.pdf）
+#  type: paper / thesis / design / talk / poster など自由
+# ===================================================================
+- date: 2026-06-26
+  type: paper
+  venue: 第58回流体力学講演会 / 第44回航空宇宙数値シミュレーション技術シンポジウム 講演論文
+  title: 二次元直交格子ベース Shock-Fitting 法の計算局所性を考慮した新アルゴリズムの提案
+  url: https://drive.google.com/file/d/1tSWcUVad-1hXMIIKjiDbI3Qovnbjgtl5/view?usp=share_link
+
+- date: 2026-02-26
+  type: design
+  venue: 卒業設計
+  title: 卒業設計 計算書 & 図面
+  url: https://drive.google.com/drive/u/2/folders/16P-zxLO-sWsWQ-A5sJHx0wUZppXVASDf
+
+- date: 2025-12-01
+  type: thesis
+  venue: 卒業論文
+  title: 二次元直交格子ベースの Shock-Fitting 法の課題抽出と新手法の提案
+  url: https://drive.google.com/drive/u/2/folders/10zKTdfPTiX_U84XFYRxbdSNb5X6TpwVQ
+
+- date: 2025-11-07
+  type: paper
+  venue: 第39回 数値流体力学シンポジウム 講演論文
+  title: 二次元直交格子を用いた Shock-Fitting 法の基礎的研究
+  url: https://drive.google.com/drive/u/2/folders/176O6udMSwIfpowg-GtXFGhKpbCzvy-UG
