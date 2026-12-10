@@ -14,6 +14,7 @@
   {% feed_meta %}
 </head>
 <body class="page-{{ page.page_id | default: 'post' }}">
+  <div id="top" aria-hidden="true"></div>
   {% include nav.html %}
   <main id="main">
     {{ content }}
