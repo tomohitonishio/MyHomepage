@@ -12,7 +12,6 @@
   <div class="wrap profile">
     <figure class="frame frame--portrait">
       <img src="{{ '/assets/img/site/portrait.jpg' | relative_url }}" alt="{% if en %}{{ p.name_en }}{% else %}{{ p.name_ja }}{% endif %}">
-      <figcaption><span>CREW</span><span>{{ p.callsign }}</span></figcaption>
     </figure>
     <div class="profile__body">
       {% assign lab = p.affiliations | last %}
@@ -63,7 +62,6 @@
   <div class="wrap">
     <figure class="frame frame--wide">
       <img src="{{ '/assets/img/site/author-2.jpg' | relative_url }}" alt="{% if en %}Horseback riding across grassland{% else %}草原を馬で進む{% endif %}" loading="lazy">
-      <figcaption><span>IMG 03</span><span>CROSS-COUNTRY</span></figcaption>
     </figure>
   </div>
 </section>
