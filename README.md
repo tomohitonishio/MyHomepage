@@ -15,7 +15,10 @@ GitHub Pages (Jekyll) で動く個人サイトです。公開URL: https://tomohi
 | トップや Author の写真 | `assets/img/site/`（同じファイル名で上書きすれば差し替わる） |
 | サイト名・サブタイトル | `_config.yml` |
 | デザイン | `assets/css/main.css`、アニメーションは `assets/js/main.js` |
-| ページの文章 | `index.html`（Home）, `author.html`, `research.html`, `blog.html` |
+| ページの文章（日英） | `_includes/pages/home.html`, `author.html`, `research.html`（`{% if en %}` 英語 `{% else %}` 日本語 の形で両方書く） |
+| ブログ一覧ページ | `blog.html` |
+
+英語版は `/en/`（Home・Author・Research のみ）。プロフィールと業績は `_data/*.yml` の `_en` が付いた項目が英語版に表示されます。
 
 ## ブログ記事のテンプレート
 

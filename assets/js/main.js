@@ -199,7 +199,7 @@
     form.addEventListener("submit", e => {
       e.preventDefault();
       const d = new FormData(form);
-      const subject = d.get("subject") || "Webサイトからのお問い合わせ";
+      const subject = d.get("subject") || form.dataset.subject;
       const body = `${d.get("message") || ""}\n\n--\n${d.get("last_name")} ${d.get("first_name")}\n${d.get("email")}`;
       location.href = `mailto:${form.dataset.mailto}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     });

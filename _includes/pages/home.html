@@ -1,0 +1,115 @@
+{% include lang.html %}{% assign p = site.data.profile %}
+<section class="hero">
+  <canvas class="hero__flow" data-flow aria-hidden="true"></canvas>
+  <div class="hero__hud" aria-hidden="true">
+    <div class="hud-tape hud-tape--top"><div class="hud-tape__ticks" data-heading></div><span class="hud-tape__caret"></span></div>
+    <div class="hud-read hud-read--l"><small>MACH</small><b data-mach>3.00</b></div>
+    <div class="hud-read hud-read--r"><small>ALT ft</small><b data-alt>35000</b></div>
+  </div>
+  <div class="wrap hero__inner">
+    <p class="hero__eyebrow"><span class="dot"></span> AEROSPACE · COMPRESSIBLE FLOW · CFD</p>
+    {% if en %}
+    <h1 class="hero__title hero__title--en">Researcher in&nbsp;the&nbsp;Making</h1>
+    <p class="hero__sub">Notes on study, research, and everyday life — {{ p.name_en }}</p>
+    {% else %}
+    <h1 class="hero__title">{{ site.title }}</h1>
+    <p class="hero__sub">{{ site.subtitle }}</p>
+    {% endif %}
+    <div class="hero__actions">
+      <a class="btn btn--hud" href="{{ base | append: '/research/' | relative_url }}">RESEARCH →</a>
+      <a class="btn btn--ghost" href="{{ '/blog/' | relative_url }}">FLIGHT LOG{% if en %} (JA){% endif %}</a>
+    </div>
+  </div>
+  <div class="hero__scroll" aria-hidden="true"><span>SCROLL</span><i></i></div>
+</section>
+
+<section class="section">
+  <div class="wrap split">
+    <div>
+      <div class="section-head">
+        <span class="section-head__code">01</span>
+        <h2>About this Site...</h2>
+      </div>
+      <div class="prose">
+        {% if en %}
+        <p>I started this site in January 2025, during my third year of undergrad — partly as an online business card, partly because I had some free time.<br>
+        Research will probably keep me busy from here on, so the blog is where I let off steam when things get intense.<br>
+        I'll also jot down the silly things I think about day to day (hopefully nothing too embarrassing to look back on).</p>
+        <p class="lead">Taking it slow, aiming to become a real researcher one day...</p>
+        {% else %}
+        <p>大学3年生の2025年1月に、暇だったので名刺がわりに作ってみました。<br>
+        おそらく来年は研究に忙殺されると思うので、発狂しそうな時にお気持ちをブログにも垂れ流していきたいと思います...。<br>
+        あと、普段考えている本当にくだらないことごとを、黒歴史にならない程度に記録にしていきます。</p>
+        <p class="lead">人生かけてゆっくり研究者のたまご目指すぞー...</p>
+        {% endif %}
+      </div>
+    </div>
+    <figure class="frame">
+      <img src="{{ '/assets/img/site/about-site.jpg' | relative_url }}" alt="{% if en %}Friends sitting under a starry sky{% else %}星空の下で並んで座る仲間たち{% endif %}" loading="lazy">
+      <figcaption><span>IMG 01</span><span>NIGHT OBSERVATION</span></figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="section section--panel">
+  <div class="wrap split split--rev">
+    <figure class="frame">
+      <img src="{{ '/assets/img/site/get-to-know.jpg' | relative_url }}" alt="{% if en %}Sunset over the desert{% else %}砂漠の夕日{% endif %}" loading="lazy">
+      <figcaption><span>IMG 02</span><span>SUNSET · DESERT</span></figcaption>
+    </figure>
+    <div>
+      <div class="section-head">
+        <span class="section-head__code">02</span>
+        <h2>Get to Know Me</h2>
+      </div>
+      <div class="id-card">
+        <div class="id-card__top"><span>CREW ID</span><span>{{ p.callsign }}</span></div>
+        {% if en %}
+        <p class="id-card__name">{{ p.name_en }}<small>{{ p.name_ja }}</small></p>
+        {% else %}
+        <p class="id-card__name">{{ p.name_ja }}<small>{{ p.name_en }}</small></p>
+        {% endif %}
+        <ul class="id-card__aff">
+          {% for a in p.affiliations %}<li><a href="{{ a.url }}" target="_blank" rel="noopener">{% if en %}{{ a.name_en | default: a.name }}{% else %}{{ a.name }}{% endif %}</a></li>{% endfor %}
+        </ul>
+        <a class="btn btn--hud" href="{{ base | append: '/author/' | relative_url }}">More Info About the Author →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head section-head--row">
+      <div><span class="section-head__code">03</span><h2>Latest Publication</h2></div>
+      <a class="link-more" href="{{ base | append: '/research/' | relative_url }}">VIEW ALL →</a>
+    </div>
+    <ol class="strips">
+      {% for pub in site.data.publications limit: 2 %}{% include pub-strip.html pub=pub %}{% endfor %}
+    </ol>
+  </div>
+</section>
+
+<section class="section section--panel">
+  <div class="wrap">
+    <div class="section-head section-head--row">
+      <div><span class="section-head__code">04</span><h2>From My Blog</h2>{% if en %}<p>Posts are written in Japanese.</p>{% endif %}</div>
+      <a class="link-more" href="{{ '/blog/' | relative_url }}">ALL POSTS →</a>
+    </div>
+    <div class="board" role="table" aria-label="{% if en %}Latest blog posts{% else %}最新のブログ記事{% endif %}">
+      <div class="board__head" role="row"><span>DATE</span><span>FLIGHT</span><span>DESTINATION</span><span>CAT</span><span>STATUS</span></div>
+      {% for post in site.posts limit: 3 %}
+      <a class="board__row" role="row" href="{{ post.url | relative_url }}">
+        <span class="board__date">{{ post.date | date: '%m/%d' }}</span>
+        <span class="board__flt">TN{{ post.date | date: '%y%m' }}</span>
+        <span class="board__dest">{{ post.title }}</span>
+        <span class="board__cat">{{ post.category }}</span>
+        <span class="board__status">{% if forloop.first %}NEW{% else %}ARRIVED{% endif %}</span>
+      </a>
+      {% endfor %}
+    </div>
+    <div class="cards cards--3">
+      {% for post in site.posts limit: 3 %}{% include post-card.html post=post %}{% endfor %}
+    </div>
+  </div>
+</section>

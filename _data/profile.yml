@@ -1,5 +1,6 @@
 # ===================================================================
 #  プロフィール（Home・Author ページで使われます）
+#  「_en」が付いた項目は英語版ページ（/en/）で使われます
 # ===================================================================
 name_ja: 西尾 朋人
 name_en: Tomohito Nishio
@@ -8,37 +9,50 @@ callsign: TN-03          # 画面上の飾り表示（好きな文字列に変�
 affiliation_en: Department of Aeronautics and Astronautics, School of Engineering, The University of Tokyo.
 affiliations:
   - name: 東京大学大学院 工学系研究科
+    name_en: Graduate School of Engineering, The University of Tokyo
     url: https://www.aerospace.t.u-tokyo.ac.jp/en/
   - name: 航空宇宙工学専攻
+    name_en: Department of Aeronautics and Astronautics
     url: https://www.aerospace.t.u-tokyo.ac.jp/en/
   - name: 今村研究室
+    name_en: Imamura Laboratory
     url: https://park.itc.u-tokyo.ac.jp/rinoielab/welcome/
 
 email: ntomo10222003@gmail.com
 phone: ""                # 公開したい場合のみ記入（例: 080-xxxx-xxxx）。GitHub は全公開なので注意
-line: https://line.me/ti/p/peEFI23YMz
 instagram: https://www.instagram.com/nishio_tom_ohito
 # formspree: ""          # お問い合わせフォームを使う場合 Formspree のフォームID（例: xayzabcd）
 
 interests: [圧縮性流体力学, CFD]
+interests_en: [Compressible Fluid Dynamics, CFD]
 hobbies: [海外旅行, サッカー, バドミントン, ピアノ, 食事, カラオケ, 料理, 星空観察]
+hobbies_en: [Traveling abroad, Soccer, Badminton, Piano, Good food, Karaoke, Cooking, Stargazing]
 favorites: [お米, お米に合うもの, Official髭男dism, AAA, 金沢]
+favorites_en: [Rice, Anything that goes with rice, Official HIGE DANdism, AAA, Kanazawa]
 
 # 経歴（新しい順）。awards の url は省略可
 career:
   - period: 2026 —
     title: 東京大学大学院 工学系研究科 航空宇宙工学専攻
+    title_en: Department of Aeronautics and Astronautics, Graduate School of Engineering, The University of Tokyo
     status: current
     awards:
       - name: APC-11 Student Visualization Competition 最優秀賞
+        name_en: APC-11 Student Visualization Competition, Best Award
         url: https://cfdws.chofu.jaxa.jp/apc/apc11/
   - period: 2022 — 2026
     title: 東京大学 工学部 航空宇宙工学科
+    title_en: Department of Aeronautics and Astronautics, Faculty of Engineering, The University of Tokyo
     awards:
       - name: 工学部長賞（研究）
+        name_en: Dean's Award for Research, Faculty of Engineering
       - name: 日本航空宇宙工学会 学生賞
+        name_en: Student Award, Japan Society for Aeronautical and Space Sciences
       - name: ARLISS 2024 Accuracy Award 3位
+        name_en: ARLISS 2024 Accuracy Award, 3rd Place
         url: https://unisec.jp/archives/10521
   - period: 2019 — 2022
     title: 石川県立金沢泉丘高校 理数科 卒業
+    title_en: Kanazawa Izumigaoka High School, Science and Mathematics Course
     note: 石川県金沢市出身
+    note_en: Born and raised in Kanazawa, Ishikawa

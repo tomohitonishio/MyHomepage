@@ -1,0 +1,1 @@
+{% comment %} Sets `en` (true on English pages) and `base` (URL prefix for pages that have an English version) {% endcomment %}{% if page.lang == 'en' %}{% assign en = true %}{% assign base = '/en' %}{% else %}{% assign en = false %}{% assign base = '' %}{% endif %}

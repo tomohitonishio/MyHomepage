@@ -1,10 +1,16 @@
-{% assign pub = include.pub %}
+{% assign pub = include.pub %}{% include lang.html %}
 <li class="strip">
   <div class="strip__date"><small>{{ pub.date | date: '%Y' }}</small><b>{{ pub.date | date: '%m.%d' }}</b></div>
   <div class="strip__main">
-    <span class="strip__type">{{ pub.type | upcase }}</span>
+    <span class="strip__type">{{ pub.type | upcase }}</span>{% if en and pub.lang == 'ja' %}<span class="strip__lang">IN JAPANESE</span>{% endif %}
+    {% if en %}
+    <p class="strip__venue">{{ pub.venue_en | default: pub.venue }}</p>
+    <h3>{{ pub.title_en | default: pub.title }}</h3>
+    {% if pub.title_en %}<p class="strip__orig" lang="ja">{{ pub.title }}</p>{% endif %}
+    {% else %}
     <p class="strip__venue">{{ pub.venue }}</p>
     <h3>{{ pub.title }}</h3>
+    {% endif %}
   </div>
   {% if pub.url %}
   {% assign first = pub.url | slice: 0 %}

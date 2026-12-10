@@ -1,66 +1,8 @@
 ---
 page_id: author
 title: Author
+lang: ja
 permalink: /author/
+alt: /en/author/
 ---
-{% assign p = site.data.profile %}
-<section class="page-head">
-  <canvas class="page-head__flow" data-flow data-flow-lite aria-hidden="true"></canvas>
-  <div class="wrap">
-    <p class="page-head__code">01 / CREW PROFILE</p>
-    <h1>Author</h1>
-    <p>略歴</p>
-  </div>
-</section>
-
-<section class="section">
-  <div class="wrap profile">
-    <figure class="frame frame--portrait">
-      <img src="{{ '/assets/img/site/portrait.jpg' | relative_url }}" alt="{{ p.name_ja }}">
-      <figcaption><span>CREW</span><span>{{ p.callsign }}</span></figcaption>
-    </figure>
-    <div class="profile__body">
-      <p class="profile__name">{{ p.name_ja }}<small>{{ p.name_en }}</small></p>
-      <p class="profile__now">現在、
-        {% for a in p.affiliations %}{% unless forloop.last %}<a href="{{ a.url }}" target="_blank" rel="noopener">{{ a.name }}</a>{% endunless %}{% endfor %}
-        に在籍中。{% assign lab = p.affiliations | last %}<a href="{{ lab.url }}" target="_blank" rel="noopener">{{ lab.name }}</a>所属。</p>
-      <dl class="gauges">
-        <div><dt>関心のある学術分野</dt><dd>{% for x in p.interests %}<span class="chip chip--hud">{{ x }}</span>{% endfor %}</dd></div>
-        <div><dt>趣味</dt><dd>{% for x in p.hobbies %}<span class="chip">{{ x }}</span>{% endfor %}</dd></div>
-        <div><dt>好物</dt><dd>{% for x in p.favorites %}<span class="chip chip--amber">{{ x }}</span>{% endfor %}</dd></div>
-      </dl>
-    </div>
-  </div>
-</section>
-
-<section class="section section--panel">
-  <div class="wrap">
-    <div class="section-head">
-      <span class="section-head__code">RTE</span>
-      <h2>Flight Path</h2>
-      <p>経歴</p>
-    </div>
-    <ol class="route">
-      {% for c in p.career %}
-      <li class="route__wp{% if c.status == 'current' %} is-current{% endif %}">
-        <span class="route__marker" aria-hidden="true"></span>
-        <p class="route__period">{{ c.period }}{% if c.status == 'current' %} <em>NOW</em>{% endif %}</p>
-        <h3>{{ c.title }}</h3>
-        {% if c.note %}<p class="route__note">{{ c.note }}</p>{% endif %}
-        {% if c.awards %}<ul class="route__awards">
-          {% for aw in c.awards %}<li>{% if aw.url %}<a href="{{ aw.url }}" target="_blank" rel="noopener">{{ aw.name }} ↗</a>{% else %}{{ aw.name }}{% endif %}</li>{% endfor %}
-        </ul>{% endif %}
-      </li>
-      {% endfor %}
-    </ol>
-  </div>
-</section>
-
-<section class="section">
-  <div class="wrap">
-    <figure class="frame frame--wide">
-      <img src="{{ '/assets/img/site/author-2.jpg' | relative_url }}" alt="草原を馬で進む" loading="lazy">
-      <figcaption><span>IMG 03</span><span>CROSS-COUNTRY</span></figcaption>
-    </figure>
-  </div>
-</section>
+{% include pages/author.html %}
